@@ -1,421 +1,448 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>📺 TV Remote - Поиск и управление</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
-            padding: 16px;
-        }
-
-        .container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .header {
-            text-align: center;
-            color: white;
-            margin-bottom: 24px;
-            padding-top: 20px;
-        }
-
-        .header h1 {
-            font-size: 32px;
-            margin-bottom: 8px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 12px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        }
-
-        .btn {
-            width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            font-weight: 600;
-            cursor: pointer;
-            margin-bottom: 8px;
-            font-size: 14px;
-            transition: all 0.2s;
-        }
-
-        .btn:active {
-            transform: scale(0.98);
-        }
-
-        .btn-on { background: #4CAF50; }
-        .btn-off { background: #f44336; }
-        .btn-scan { background: #2196F3; }
-
-        .controls-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
-
-        .controls-row .btn {
-            width: 100%;
-            margin-bottom: 0;
-        }
-
-        .info {
-            font-size: 12px;
-            color: #666;
-            background: #f5f5f5;
-            padding: 12px;
-            border-radius: 6px;
-            margin-top: 12px;
-        }
-
-        input {
-            width: 100%;
-            padding: 12px;
-            border: 2px solid #ddd;
-            border-radius: 8px;
-            margin-bottom: 12px;
-            font-size: 14px;
-        }
-
-        input:focus {
-            outline: none;
-            border-color: #667eea;
-        }
-
-        .tabs {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            margin-bottom: 16px;
-        }
-
-        .tab-btn {
-            padding: 10px;
-            border: 2px solid #ddd;
-            background: white;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .tab-btn.active {
-            border-color: #667eea;
-            background: #667eea;
-            color: white;
-        }
-
-        .tab-content {
-            display: none;
-        }
-
-        .tab-content.active {
-            display: block;
-        }
-
-        .device-item {
-            background: #f9f9f9;
-            border: 2px solid #e0e0e0;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 8px;
-        }
-
-        .device-name {
-            font-weight: 600;
-            color: #333;
-            margin-bottom: 4px;
-        }
-
-        .device-ip {
-            font-size: 12px;
-            color: #666;
-            margin-bottom: 8px;
-        }
-
-        .device-select {
-            width: 100%;
-            padding: 8px;
-            background: #667eea;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-        }
-
-        .spinner {
-            display: inline-block;
-            width: 14px;
-            height: 14px;
-            border: 2px solid #f3f3f3;
-            border-top: 2px solid #667eea;
-            border-radius: 50%;
-            animation: spin 1s linear infinite;
-            margin-right: 6px;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        .scan-status {
-            background: #e3f2fd;
-            padding: 12px;
-            border-radius: 6px;
-            margin-bottom: 12px;
-            border-left: 4px solid #2196F3;
-            font-size: 13px;
-            color: #1565c0;
-        }
-
-        .success-status {
-            background: #d4edda;
-            color: #155724;
-            border-left-color: #28a745;
-        }
-
-        .error-status {
-            background: #f8d7da;
-            color: #721c24;
-            border-left-color: #dc3545;
-        }
-
-        hr {
-            margin: 16px 0;
-            border: none;
-            border-top: 1px solid #eee;
-        }
-
-        h4 {
-            margin-bottom: 12px;
-            font-size: 14px;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#120000">
+  <title>ARCHIVE_09 // ACCESS TERMINAL</title>
+  <style>
+    :root {
+      --bg: #080303;
+      --panel: #100606;
+      --panel2: #170707;
+      --red: #ff2020;
+      --red2: #a90000;
+      --dim: #873333;
+      --text: #f0baba;
+      --green: #55ff8b;
+      --green-dim: #1b8c48;
+      --line: rgba(255, 35, 35, .38);
+      --mono: "Courier New", Courier, monospace;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--bg); }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font-family: var(--mono);
+      background: radial-gradient(ellipse at 50% 0%, #350707 0%, #140303 42%, #050101 100%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; z-index: 20; pointer-events: none;
+      background: repeating-linear-gradient(to bottom, transparent 0, rgba(0,0,0,.13) 1px, transparent 3px);
+      opacity: .48; mix-blend-mode: multiply;
+    }
+    body::after {
+      content: ""; position: fixed; inset: 0; z-index: 19; pointer-events: none;
+      background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(255,0,0,.025) 4px, transparent 5px);
+      opacity: .35;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .shell { width: min(940px, calc(100% - 28px)); margin: 28px auto 50px; position: relative; z-index: 1; }
+    .topline { display:flex; justify-content:space-between; gap:12px; color:#b64a4a; font-size:11px; letter-spacing:2px; padding: 0 4px 12px; text-transform:uppercase; }
+    .frame { border:1px solid var(--red2); background:rgba(8,0,0,.92); box-shadow:0 0 10px rgba(255,0,0,.28), inset 0 0 26px rgba(140,0,0,.08); }
+    .masthead { text-align:center; padding:30px 20px 20px; border-bottom:1px dashed var(--line); position:relative; overflow:hidden; }
+    .sigil { font-size: clamp(45px, 9vw, 78px); line-height:1; color:#e90000; text-shadow:0 0 8px #f00, 0 0 25px #790000; letter-spacing:8px; margin-bottom:13px; }
+    h1 { margin:0; color:#ff3030; font-size:clamp(27px, 6vw, 48px); letter-spacing:clamp(4px, 1.4vw, 12px); text-shadow:2px 0 #650000, -2px 0 #300000, 0 0 13px #d00000; }
+    .subtitle { margin-top:12px; color:#a64b4b; font-size:12px; letter-spacing:3px; }
+    .statusbar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px; padding:10px 15px; background:#160303; border-bottom:1px solid var(--line); color:#c36b6b; font-size:11px; }
+    .dot { display:inline-block; width:7px; height:7px; background:#ff2020; border-radius:50%; margin-right:7px; box-shadow:0 0 8px #f00; animation:pulse 1.3s infinite; }
+    .content { padding:clamp(16px, 4vw, 30px); }
+    .warning { border-left:3px solid #e00000; padding:10px 13px; background:rgba(120,0,0,.12); color:#d98a8a; font-size:12px; line-height:1.6; margin-bottom:22px; }
+    .section-title { color:#ff3939; font-size:14px; letter-spacing:3px; margin:0 0 7px; }
+    .hint { color:#925454; font-size:11px; line-height:1.5; margin:0 0 18px; }
+    .rows { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:11px; }
+    .row-card { border:1px solid rgba(195,35,35,.44); background:linear-gradient(100deg, rgba(70,0,0,.18), rgba(8,0,0,.65)); padding:12px; min-width:0; }
+    .row-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:9px; }
+    .row-name { color:#dc6969; font-size:11px; letter-spacing:1.5px; }
+    .symbol { color:#ff2929; font-size:18px; text-shadow:0 0 7px #b00; }
+    .fragment-input { width:100%; min-width:0; border:1px solid #762121; background:#050101; color:#ffe0e0; padding:12px 10px; outline:none; letter-spacing:2px; border-radius:0; box-shadow:inset 0 0 10px #260000; }
+    .fragment-input::placeholder { color:#713c3c; letter-spacing:1px; }
+    .fragment-input:focus { border-color:#ff3333; box-shadow:0 0 9px rgba(255,0,0,.25), inset 0 0 10px #260000; }
+    .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
+    .btn { border:1px solid #c01818; background:#260404; color:#ff7777; padding:12px 16px; text-transform:uppercase; letter-spacing:2px; font-size:11px; transition:.15s; }
+    .btn:hover { color:#fff; background:#790909; box-shadow:0 0 13px rgba(255,0,0,.3); }
+    .btn.primary { color:#fff; background:#800909; border-color:#ff2929; flex:1; min-width:190px; }
+    .btn:disabled { opacity:.4; cursor:not-allowed; }
+    .footer { margin-top:22px; padding-top:13px; border-top:1px dashed var(--line); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:10px; color:#744040; letter-spacing:1px; }
+    .dev-toggle { position:fixed; right:12px; bottom:12px; z-index:50; background:#130303; border:1px solid #792020; color:#bd6b6b; padding:9px 12px; font-size:10px; letter-spacing:1px; opacity:.85; }
+    .dev-panel { margin-top:24px; padding:18px; border:1px dashed #df3737; background:rgba(65,0,0,.2); display:none; }
+    .dev-panel.open { display:block; }
+    .dev-panel h2 { margin:0 0 7px; color:#ff5555; font-size:15px; letter-spacing:2px; }
+    .dev-note { font-size:11px; color:#b47777; line-height:1.6; margin:0 0 15px; }
+    .dev-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .dev-field label { display:block; font-size:10px; color:#bd6767; margin-bottom:6px; letter-spacing:1px; }
+    .dev-field input { width:100%; padding:10px; border:1px solid #793030; border-radius:0; background:#070101; color:#ffd0d0; outline:none; }
+    .dev-tools { display:flex; gap:9px; flex-wrap:wrap; margin-top:15px; }
+    .tiny { font-size:10px; color:#8d5555; margin-top:10px; line-height:1.5; }
+    .overlay { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.96); text-align:center; }
+    .overlay.show { display:flex; }
+    .overlay-box { max-width:650px; width:100%; border:1px solid #e00000; padding:30px 20px; background:#080101; box-shadow:0 0 35px rgba(255,0,0,.25); }
+    .overlay h2 { color:#ff2727; font-size:clamp(24px,6vw,42px); letter-spacing:4px; margin:0 0 12px; }
+    .overlay p { color:#a85c5c; font-size:12px; line-height:1.7; }
+    .success { display:none; margin-top:22px; border:1px solid var(--green-dim); padding:22px; background:rgba(0,50,20,.17); }
+    .success.show { display:block; }
+    .success-title { color:var(--green); font-size:clamp(20px,5vw,32px); text-shadow:0 0 12px #00a849; letter-spacing:3px; }
+    .success p { color:#86c99b; font-size:12px; line-height:1.7; }
+    .video-links { display:grid; gap:10px; margin-top:16px; }
+    .video-link { color:#9cffb5; border:1px solid #258c4b; padding:13px; text-decoration:none; background:rgba(0,80,30,.18); font-size:12px; overflow-wrap:anywhere; }
+    .video-link:hover { background:rgba(0,130,50,.28); box-shadow:0 0 12px rgba(0,255,90,.16); }
+    .unlocked { --red:#55ff8b; --red2:#1b8c48; --line:rgba(40,220,100,.4); }
+    .unlocked body { background:radial-gradient(ellipse at 50% 0%, #063014 0%, #031409 48%, #010503 100%); }
+    .unlocked .frame { border-color:#1b8c48; box-shadow:0 0 16px rgba(0,255,80,.18), inset 0 0 24px rgba(0,170,60,.08); }
+    .unlocked h1,.unlocked .sigil,.unlocked .section-title { color:#65ff9a; text-shadow:0 0 12px #008c37; }
+    .unlocked .statusbar { background:#04180b; color:#82c99a; }
+    .unlocked .dot { background:#55ff8b; box-shadow:0 0 8px #55ff8b; }
+    .unlocked .warning { border-color:#35d76d; background:rgba(0,90,35,.12); color:#91cfa4; }
+    .unlocked .row-card { border-color:rgba(40,220,100,.38); }
+    .unlocked .row-name,.unlocked .symbol { color:#78ffa4; }
+    .unlocked .fragment-input { border-color:#237b41; color:#caffd8; }
+    .glitching { animation:glitch .13s steps(2,end) infinite; filter:contrast(1.7) saturate(1.8); }
+    .glitching .frame { transform:translateX(3px); }
+    .glitching h1 { text-shadow:4px 0 #fff, -5px 0 #f00, 0 0 15px red; }
+    .shutdown { animation:fadeout .7s forwards; }
+    @keyframes pulse { 50% { opacity:.25; } }
+    @keyframes glitch { 0%{transform:translate(0)} 25%{transform:translate(2px,-1px)} 50%{transform:translate(-3px,1px)} 75%{transform:translate(1px,2px)} 100%{transform:translate(0)} }
+    @keyframes fadeout { to { opacity:0; filter:brightness(0); } }
+    @media (max-width:620px) { .rows,.dev-list { grid-template-columns:1fr; } .shell { margin-top:14px; } .masthead { padding-top:24px; } .topline { font-size:9px; } }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>📺 TV Remote</h1>
-            <p>Поиск и управление телевизорами</p>
-        </div>
+  <main class="shell" id="site">
+    <div class="topline"><span>UNOFFICIAL NETWORK // NODE 09</span><span>EST. 2004</span></div>
+    <section class="frame">
+      <header class="masthead">
+        <div class="sigil" aria-hidden="true">⛧</div>
+        <h1 id="siteTitle">ARCHIVE_09</h1>
+        <div class="subtitle">CLASSIFIED ACCESS TERMINAL // DO NOT DISTRIBUTE</div>
+      </header>
+      <div class="statusbar">
+        <span><i class="dot"></i><span id="systemState">SYSTEM WAITING FOR INPUT</span></span>
+        <span id="modeLabel">VISITOR MODE</span>
+      </div>
+      <div class="content">
+        <div class="warning" id="introText">В архиве обнаружены восемь независимых фрагментов. Введите их в правильные поля. Любая ошибка будет зарегистрирована.</div>
+        <h2 class="section-title">// ACCESS FRAGMENTS</h2>
+        <p class="hint">ВОСЕМЬ ПОЛЕЙ. ВОСЕМЬ ФРАГМЕНТОВ. НЕ ДОВЕРЯЙТЕ ПОРЯДКУ, ПОКА НЕ ПРОВЕРИТЕ ЕГО.</p>
+        <form id="accessForm" autocomplete="off">
+          <div class="rows" id="visitorRows"></div>
+          <div class="actions">
+            <button class="btn primary" type="submit" id="verifyBtn">VERIFY ACCESS</button>
+            <button class="btn" type="button" id="clearBtn">CLEAR INPUT</button>
+          </div>
+        </form>
+        <section class="success" id="successPanel" aria-live="polite">
+          <div class="success-title">ACCESS GRANTED</div>
+          <p>ВСЕ ФРАГМЕНТЫ ПРИНЯТЫ. АРХИВ РАЗБЛОКИРОВАН.<br>ПОСЛЕДНИЕ ФАЙЛЫ ДОСТУПНЫ НИЖЕ.</p>
+          <div class="video-links" id="videoLinks"></div>
+        </section>
+        <section class="dev-panel" id="devPanel">
+          <h2>DEVELOPER CONSOLE</h2>
+          <p class="dev-note">Задайте правильные значения для восьми фрагментов. «Сохранить локально» запоминает их только в этом браузере. Чтобы настройки увидели друзья, нажмите «Скачать config.json» и загрузите полученный файл в репозиторий GitHub рядом с index.html.</p>
+          <div class="dev-list" id="devFields"></div>
+          <div class="dev-tools">
+            <button class="btn" type="button" id="saveLocalBtn">SAVE LOCALLY</button>
+            <button class="btn primary" type="button" id="exportBtn">DOWNLOAD CONFIG.JSON</button>
+            <button class="btn" type="button" id="resetBtn">RESET LOCAL DATA</button>
+          </div>
+          <p class="tiny">Подсказка: пароли можно менять в любое время. Для теста переключитесь обратно в Visitor Mode. Настройки, сохранённые локально, не публикуются автоматически.</p>
+        </section>
+        <div class="footer"><span>ARCHIVE_09 // BUILD 0.9.4</span><span>CONNECTION: UNSTABLE</span><span id="clock">--:--:--</span></div>
+      </div>
+    </section>
+  </main>
 
-        <div class="card">
-            <div class="tabs">
-                <button class="tab-btn active" onclick="switchTab('search')">🔍 Поиск</button>
-                <button class="tab-btn" onclick="switchTab('control')">🎮 Управление</button>
-            </div>
+  <button class="dev-toggle" id="modeToggle" type="button">[ SWITCH MODE ]</button>
 
-            <!-- TAB: Поиск -->
-            <div id="search" class="tab-content active">
-                <h3 style="margin-bottom: 16px;">🔍 Найти телевизоры в сети</h3>
-                
-                <button class="btn btn-scan" onclick="scanNetwork()">
-                    <span id="scanBtnText">🔍 Сканировать сеть</span>
-                </button>
-
-                <div id="scanResults" style="display: none; margin-bottom: 16px;">
-                    <div id="scanStatus" class="scan-status">
-                        <span class="spinner"></span>Сканирование...
-                    </div>
-                </div>
-
-                <div id="deviceList"></div>
-
-                <hr>
-
-                <h3 style="margin-bottom: 16px;">📝 Или введи IP вручную</h3>
-                <input type="text" id="tvIP" placeholder="192.168.1.128" value="192.168.1.128">
-                <button class="btn" onclick="saveIP()">💾 Сохранить</button>
-                
-                <div class="info">
-                    <strong>💡 Как найти IP ТВ:</strong><br>
-                    Меню → Сеть → WiFi → Информация о сети
-                </div>
-            </div>
-
-            <!-- TAB: Управление -->
-            <div id="control" class="tab-content">
-                <div style="background: #e3f2fd; padding: 12px; border-radius: 6px; margin-bottom: 16px; border-left: 4px solid #2196F3;">
-                    <strong style="color: #1565c0;">📍 Текущий IP:</strong>
-                    <div style="font-size: 14px; color: #1565c0;" id="currentIPDisplay">192.168.1.128</div>
-                </div>
-
-                <div class="controls-row">
-                    <button class="btn btn-on" onclick="cmd('power_on')">🔘 Включить</button>
-                    <button class="btn btn-off" onclick="cmd('power_off')">⭕ Выключить</button>
-                </div>
-
-                <hr>
-
-                <h4>🔊 Громкость</h4>
-                <div class="controls-row">
-                    <button class="btn" onclick="cmd('volume_up')">🔊 Громче</button>
-                    <button class="btn" onclick="cmd('volume_down')">🔉 Тише</button>
-                </div>
-
-                <hr>
-
-                <h4>🎮 Навигация</h4>
-                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px;">
-                    <button class="btn" onclick="cmd('up')">⬆️</button>
-                    <div></div>
-                    <button class="btn" onclick="cmd('home')">🏠</button>
-                    
-                    <button class="btn" onclick="cmd('left')">⬅️</button>
-                    <button class="btn" onclick="cmd('enter')">⭕</button>
-                    <button class="btn" onclick="cmd('right')">➡️</button>
-                    
-                    <button class="btn" onclick="cmd('down')">⬇️</button>
-                    <div></div>
-                    <button class="btn" onclick="cmd('back')">⏮️</button>
-                </div>
-
-                <hr>
-
-                <button class="btn" onclick="cmd('mute')">🔇 Звук вкл/выкл</button>
-            </div>
-        </div>
+  <div class="overlay" id="failOverlay" role="alertdialog" aria-modal="true" aria-labelledby="failTitle">
+    <div class="overlay-box" id="overlayBox">
+      <h2 id="failTitle">ACCESS DENIED</h2>
+      <p id="failText">INVALID FRAGMENT DETECTED.<br>SESSION TERMINATED.</p>
+      <button class="btn" type="button" id="rebootBtn">RECONNECT TO NODE</button>
     </div>
+  </div>
 
-    <script>
-        let tvIP = localStorage.getItem('tvIP') || '192.168.1.128';
-        document.getElementById('tvIP').value = tvIP;
-        document.getElementById('currentIPDisplay').textContent = tvIP;
+  <script>
+    /*
+      IMPORTANT:
+      - Change this PIN before publishing. It only hides the developer controls from casual clicks.
+      - This is a static GitHub Pages puzzle, NOT secure authentication. Anyone can inspect browser code/config.
+      - Use fictional puzzle codes only. Do not use real passwords or sensitive information.
+    */
+    const DEV_PIN = "CHANGE-THIS-DEV-PIN";
+    const CONFIG_URL = "./config.json";
+    const LOCAL_CONFIG_KEY = "archive09_local_config_v1";
 
-        function switchTab(tab) {
-            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
-            document.getElementById(tab).classList.add('active');
-            event.target.classList.add('active');
-        }
+    const DEFAULT_CONFIG = {
+      title: "ARCHIVE_09",
+      intro: "В архиве обнаружены восемь независимых фрагментов. Введите их в правильные поля. Любая ошибка будет зарегистрирована.",
+      rows: [
+        { id: "01", symbol: "†", label: "FRAGMENT_01", password: "" },
+        { id: "02", symbol: "☠", label: "FRAGMENT_02", password: "" },
+        { id: "03", symbol: "⛧", label: "FRAGMENT_03", password: "" },
+        { id: "04", symbol: "✶", label: "FRAGMENT_04", password: "" },
+        { id: "05", symbol: "⌖", label: "FRAGMENT_05", password: "" },
+        { id: "06", symbol: "𖤐", label: "FRAGMENT_06", password: "" },
+        { id: "07", symbol: "‡", label: "FRAGMENT_07", password: "" },
+        { id: "08", symbol: "⟁", label: "FRAGMENT_08", password: "" }
+      ],
+      links: [
+        { label: "FINAL VIDEO // 01", url: "https://www.youtube.com/watch?v=rZ_-kpfFGvs" },
+        { label: "FINAL VIDEO // 02", url: "https://www.youtube.com/watch?v=CuWMRWennhI" }
+      ]
+    };
 
-        function saveIP() {
-            tvIP = document.getElementById('tvIP').value.trim();
-            if (tvIP) {
-                localStorage.setItem('tvIP', tvIP);
-                document.getElementById('currentIPDisplay').textContent = tvIP;
-                alert('✅ IP сохранен: ' + tvIP);
-            } else {
-                alert('❌ Введите IP адрес');
-            }
-        }
+    let config = structuredCloneSafe(DEFAULT_CONFIG);
+    let mode = "visitor";
+    let devUnlocked = false;
+    let failTimer = null;
 
-        // Сканирование сети
-        async function scanNetwork() {
-            const btn = document.getElementById('scanBtnText');
-            const resultsDiv = document.getElementById('scanResults');
-            const statusDiv = document.getElementById('scanStatus');
-            const deviceList = document.getElementById('deviceList');
+    function structuredCloneSafe(value) { return JSON.parse(JSON.stringify(value)); }
+    function normalize(value) { return String(value ?? "").trim().toUpperCase().replace(/\s+/g, ""); }
+    function safeConfig(candidate) {
+      if (!candidate || !Array.isArray(candidate.rows) || candidate.rows.length !== 8) return structuredCloneSafe(DEFAULT_CONFIG);
+      const clean = structuredCloneSafe(DEFAULT_CONFIG);
+      clean.title = String(candidate.title || clean.title).slice(0, 40);
+      clean.intro = String(candidate.intro || clean.intro).slice(0, 250);
+      clean.rows = clean.rows.map((row, i) => ({
+        id: String(row.id || String(i + 1).padStart(2, "0")).slice(0, 8),
+        symbol: String(row.symbol || clean.rows[i].symbol).slice(0, 8),
+        label: String(row.label || `FRAGMENT_${String(i + 1).padStart(2, "0")}`).slice(0, 24),
+        password: String(row.password || "")
+      }));
+      if (Array.isArray(candidate.links) && candidate.links.length) {
+        clean.links = candidate.links.slice(0, 5).map((link, i) => ({
+          label: String(link.label || `FINAL FILE ${i + 1}`).slice(0, 40),
+          url: String(link.url || "")
+        })).filter(link => /^https:\/\//i.test(link.url));
+      }
+      return clean;
+    }
 
-            btn.textContent = '⏳ Сканирование...';
-            resultsDiv.style.display = 'block';
-            deviceList.innerHTML = '';
+    async function loadConfig() {
+      try {
+        const response = await fetch(CONFIG_URL + "?v=" + Date.now(), { cache: "no-store" });
+        if (response.ok) config = safeConfig(await response.json());
+      } catch (error) {
+        console.info("config.json unavailable; using built-in defaults.", error);
+      }
+      try {
+        const local = localStorage.getItem(LOCAL_CONFIG_KEY);
+        if (local) config = safeConfig(JSON.parse(local));
+      } catch (error) {
+        console.warn("Local configuration could not be loaded.", error);
+      }
+      renderAll();
+    }
 
-            const commonIPs = [
-                '192.168.1.1', '192.168.1.50', '192.168.1.100', '192.168.1.128',
-                '192.168.1.150', '192.168.1.200', '192.168.0.1', '192.168.0.100',
-                '192.168.0.128', '192.168.0.200', '10.0.0.100', '10.0.0.128'
-            ];
+    function renderAll() {
+      document.getElementById("siteTitle").textContent = config.title;
+      document.getElementById("introText").textContent = config.intro;
+      renderVisitorRows();
+      renderDevFields();
+      renderLinks();
+      updateMode();
+    }
 
-            const foundDevices = [];
-            let checked = 0;
+    function renderVisitorRows() {
+      const container = document.getElementById("visitorRows");
+      container.replaceChildren();
+      config.rows.forEach((row, i) => {
+        const card = document.createElement("div");
+        card.className = "row-card";
+        const head = document.createElement("div");
+        head.className = "row-head";
+        const name = document.createElement("span");
+        name.className = "row-name";
+        name.textContent = row.label;
+        const symbol = document.createElement("span");
+        symbol.className = "symbol";
+        symbol.textContent = row.symbol;
+        const input = document.createElement("input");
+        input.className = "fragment-input";
+        input.type = "text";
+        input.name = "fragment" + i;
+        input.placeholder = "ENTER FRAGMENT " + row.id;
+        input.autocomplete = "off";
+        input.spellcheck = false;
+        input.setAttribute("aria-label", row.label);
+        head.append(name, symbol);
+        card.append(head, input);
+        container.append(card);
+      });
+    }
 
-            for (const ip of commonIPs) {
-                try {
-                    const response = await Promise.race([
-                        fetch(`http://${ip}:8008/`, { mode: 'no-cors' }),
-                        new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1500))
-                    ]);
-                    foundDevices.push({ ip: ip, name: 'Телевизор ' + ip });
-                } catch (e) {
-                    // Устройство не найдено
-                }
-                checked++;
-                statusDiv.innerHTML = `<span class="spinner"></span>Проверено: ${checked}/${commonIPs.length}`;
-            }
+    function renderDevFields() {
+      const container = document.getElementById("devFields");
+      container.replaceChildren();
+      config.rows.forEach((row, i) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "dev-field";
+        const label = document.createElement("label");
+        label.htmlFor = "dev-password-" + i;
+        label.textContent = row.label + " // EXPECTED VALUE";
+        const input = document.createElement("input");
+        input.id = "dev-password-" + i;
+        input.type = "text";
+        input.value = row.password;
+        input.placeholder = "Set fragment password";
+        input.autocomplete = "off";
+        input.addEventListener("input", () => { config.rows[i].password = input.value; });
+        wrapper.append(label, input);
+        container.append(wrapper);
+      });
+    }
 
-            // Показываем результаты
-            if (foundDevices.length > 0) {
-                statusDiv.className = 'scan-status success-status';
-                statusDiv.innerHTML = `✅ Найдено устройств: ${foundDevices.length}`;
+    function renderLinks() {
+      const container = document.getElementById("videoLinks");
+      container.replaceChildren();
+      config.links.forEach(link => {
+        const anchor = document.createElement("a");
+        anchor.className = "video-link";
+        anchor.href = link.url;
+        anchor.target = "_blank";
+        anchor.rel = "noopener noreferrer";
+        anchor.textContent = link.label + "  ↗  " + link.url;
+        container.append(anchor);
+      });
+    }
 
-                foundDevices.forEach(device => {
-                    const html = `
-                        <div class="device-item">
-                            <div class="device-name">📺 ${device.name}</div>
-                            <div class="device-ip">IP: ${device.ip}</div>
-                            <button class="device-select" onclick="selectDevice('${device.ip}')">
-                                Выбрать
-                            </button>
-                        </div>
-                    `;
-                    deviceList.innerHTML += html;
-                });
-            } else {
-                statusDiv.className = 'scan-status error-status';
-                statusDiv.innerHTML = '❌ Телевизоры не найдены';
-                deviceList.innerHTML = `
-                    <div class="info">
-                        <strong>Советы:</strong><br>
-                        • Убедитесь, что телевизор включен<br>
-                        • Телевизор должен быть в одной WiFi сети<br>
-                        • Попробуйте ввести IP вручную
-                    </div>
-                `;
-            }
+    function updateMode() {
+      document.getElementById("modeLabel").textContent = mode === "developer" ? "DEVELOPER MODE" : "VISITOR MODE";
+      document.getElementById("devPanel").classList.toggle("open", mode === "developer");
+      document.getElementById("systemState").textContent = mode === "developer" ? "CONFIGURATION CONSOLE ACTIVE" : "SYSTEM WAITING FOR INPUT";
+      document.getElementById("modeToggle").textContent = mode === "developer" ? "[ SWITCH TO VISITOR ]" : "[ DEVELOPER MODE ]";
+    }
 
-            btn.textContent = '🔍 Сканировать снова';
-        }
+    document.getElementById("modeToggle").addEventListener("click", () => {
+      if (mode === "developer") {
+        mode = "visitor";
+        renderVisitorRows();
+        updateMode();
+        return;
+      }
+      const entered = window.prompt("DEVELOPER PIN:");
+      if (entered === null) return;
+      if (entered !== DEV_PIN) {
+        document.getElementById("systemState").textContent = "UNAUTHORIZED CONSOLE REQUEST";
+        document.body.classList.add("glitching");
+        setTimeout(() => document.body.classList.remove("glitching"), 650);
+        return;
+      }
+      mode = "developer";
+      renderDevFields();
+      updateMode();
+    });
 
-        // Выбрать устройство
-        function selectDevice(ip) {
-            document.getElementById('tvIP').value = ip;
-            saveIP();
-            switchTab('control');
-        }
+    document.getElementById("saveLocalBtn").addEventListener("click", () => {
+      try {
+        config = safeConfig(config);
+        localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(config));
+        renderAll();
+        mode = "developer";
+        updateMode();
+        document.getElementById("systemState").textContent = "LOCAL CONFIGURATION SAVED";
+      } catch (error) {
+        alert("Не удалось сохранить данные в этом браузере: " + error.message);
+      }
+    });
 
-        // Отправка команды
-        function cmd(command) {
-            const commands = {
-                'power_on': 'Включить ТВ',
-                'power_off': 'Выключить ТВ',
-                'volume_up': 'Громкость +',
-                'volume_down': 'Громкость -',
-                'mute': 'Звук вкл/выкл',
-                'home': 'Home',
-                'back': 'Назад',
-                'enter': 'OK',
-                'up': 'Вверх',
-                'down': 'Вниз',
-                'left': 'Влево',
-                'right': 'Вправо'
-            };
-            
-            alert('📡 Команда отправлена: ' + commands[command] + '\n\nIP: ' + tvIP);
-        }
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      try {
+        const data = JSON.stringify(safeConfig(config), null, 2);
+        const blob = new Blob([data], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "config.json";
+        document.body.append(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        document.getElementById("systemState").textContent = "CONFIG EXPORT GENERATED";
+      } catch (error) {
+        alert("Не удалось экспортировать настройки: " + error.message);
+      }
+    });
 
-        // Инициализация
-        document.addEventListener('DOMContentLoaded', function() {
-            console.log('📺 TV Remote загружено');
-        });
-    </script>
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (!confirm("Удалить локально сохранённые настройки и загрузить конфигурацию сайта заново?")) return;
+      localStorage.removeItem(LOCAL_CONFIG_KEY);
+      config = structuredCloneSafe(DEFAULT_CONFIG);
+      renderAll();
+      mode = "developer";
+      updateMode();
+      document.getElementById("systemState").textContent = "LOCAL DATA RESET";
+    });
+
+    document.getElementById("accessForm").addEventListener("submit", event => {
+      event.preventDefault();
+      if (mode === "developer") {
+        document.getElementById("systemState").textContent = "SWITCH TO VISITOR MODE TO TEST";
+        return;
+      }
+      const inputs = [...document.querySelectorAll("#visitorRows input")];
+      const hasUnsetPasswords = config.rows.some(row => !normalize(row.password));
+      if (hasUnsetPasswords) {
+        fail("ARCHIVE INCOMPLETE", "ONE OR MORE FRAGMENTS HAVE NOT BEEN CONFIGURED.");
+        return;
+      }
+      const correct = inputs.length === 8 && inputs.every((input, i) => normalize(input.value) === normalize(config.rows[i].password));
+      if (correct) unlock();
+      else fail("ACCESS DENIED", "INVALID FRAGMENT DETECTED.\nSESSION TERMINATED.");
+    });
+
+    function fail(title, message) {
+      clearTimeout(failTimer);
+      document.body.classList.add("glitching");
+      document.getElementById("systemState").textContent = "CRITICAL ERROR // INPUT REJECTED";
+      document.getElementById("failTitle").textContent = title;
+      document.getElementById("failText").textContent = message;
+      document.getElementById("failOverlay").classList.add("show");
+      document.getElementById("rebootBtn").style.display = "none";
+      failTimer = setTimeout(() => {
+        document.body.classList.remove("glitching");
+        document.getElementById("overlayBox").classList.add("shutdown");
+        document.getElementById("failTitle").textContent = "SESSION TERMINATED";
+        document.getElementById("failText").textContent = "NODE CONNECTION LOST. THIS TERMINAL CANNOT CLOSE ITS OWN BROWSER TAB. RECONNECT WHEN READY.";
+        document.getElementById("rebootBtn").style.display = "inline-block";
+      }, 2100);
+    }
+
+    document.getElementById("rebootBtn").addEventListener("click", () => {
+      document.getElementById("failOverlay").classList.remove("show");
+      document.getElementById("overlayBox").classList.remove("shutdown");
+      document.body.classList.remove("glitching");
+      document.getElementById("systemState").textContent = "SYSTEM WAITING FOR INPUT";
+    });
+
+    function unlock() {
+      document.documentElement.classList.add("unlocked");
+      document.getElementById("systemState").textContent = "ARCHIVE UNLOCKED // CONNECTION RESTORED";
+      document.getElementById("successPanel").classList.add("show");
+      document.getElementById("verifyBtn").disabled = true;
+      document.getElementById("verifyBtn").textContent = "ACCESS GRANTED";
+      document.getElementById("visitorRows").querySelectorAll("input").forEach(input => input.disabled = true);
+      document.getElementById("successPanel").scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    document.getElementById("clearBtn").addEventListener("click", () => {
+      document.querySelectorAll("#visitorRows input").forEach(input => input.value = "");
+      document.getElementById("successPanel").classList.remove("show");
+      document.getElementById("verifyBtn").disabled = false;
+      document.getElementById("verifyBtn").textContent = "VERIFY ACCESS";
+      document.getElementById("visitorRows").querySelectorAll("input").forEach(input => input.disabled = false);
+      document.documentElement.classList.remove("unlocked");
+      document.getElementById("systemState").textContent = "INPUT CLEARED";
+    });
+
+    function tick() {
+      const now = new Date();
+      document.getElementById("clock").textContent = now.toLocaleTimeString("ru-RU", { hour12: false });
+    }
+    tick();
+    setInterval(tick, 1000);
+    loadConfig();
+  </script>
 </body>
 </html>
