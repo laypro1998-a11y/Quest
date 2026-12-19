@@ -1,0 +1,64 @@
+{
+  "title": "ARCHIVE_09",
+  "intro": "В архиве обнаружены восемь независимых фрагментов. Введите их в правильные поля. Любая ошибка будет зарегистрирована.",
+  "rows": [
+    {
+      "id": "01",
+      "symbol": "†",
+      "label": "FRAGMENT_01",
+      "password": "90896578"
+    },
+    {
+      "id": "02",
+      "symbol": "☠",
+      "label": "FRAGMENT_02",
+      "password": "90896578"
+    },
+    {
+      "id": "03",
+      "symbol": "⛧",
+      "label": "FRAGMENT_03",
+      "password": "90896578"
+    },
+    {
+      "id": "04",
+      "symbol": "✶",
+      "label": "FRAGMENT_04",
+      "password": "90896578"
+    },
+    {
+      "id": "05",
+      "symbol": "⌖",
+      "label": "FRAGMENT_05",
+      "password": "90896578"
+    },
+    {
+      "id": "06",
+      "symbol": "𖤐",
+      "label": "FRAGMENT_06",
+      "password": "90896578"
+    },
+    {
+      "id": "07",
+      "symbol": "‡",
+      "label": "FRAGMENT_07",
+      "password": "90896578"
+    },
+    {
+      "id": "08",
+      "symbol": "⟁",
+      "label": "FRAGMENT_08",
+      "password": "90896578"
+    }
+  ],
+  "links": [
+    {
+      "label": "FINAL VIDEO // 01",
+      "url": "https://www.youtube.com/watch?v=rZ_-kpfFGvs"
+    },
+    {
+      "label": "FINAL VIDEO // 02",
+      "url": "https://www.youtube.com/watch?v=CuWMRWennhI"
+    }
+  ]
+}
