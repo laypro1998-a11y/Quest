@@ -38,7 +38,7 @@
     }
     button, input { font: inherit; }
     button { cursor: pointer; }
-    .shell { width: min(940px, calc(100% - 28px)); margin: 28px auto 50px; position: relative; z-index: 1; }
+    .shell { width: min(940px, calc(100% - 28px)); margin: 28px auto 50px; position: relative; z-index: 1; transition: opacity .6s, filter .6s; }
     .topline { display:flex; justify-content:space-between; gap:12px; color:#b64a4a; font-size:11px; letter-spacing:2px; padding: 0 4px 12px; text-transform:uppercase; }
     .frame { border:1px solid var(--red2); background:rgba(8,0,0,.92); box-shadow:0 0 10px rgba(255,0,0,.28), inset 0 0 26px rgba(140,0,0,.08); }
     .masthead { text-align:center; padding:30px 20px 20px; border-bottom:1px dashed var(--line); position:relative; overflow:hidden; }
@@ -61,50 +61,45 @@
     .fragment-input:focus { border-color:#ff3333; box-shadow:0 0 9px rgba(255,0,0,.25), inset 0 0 10px #260000; }
     .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; }
     .btn { border:1px solid #c01818; background:#260404; color:#ff7777; padding:12px 16px; text-transform:uppercase; letter-spacing:2px; font-size:11px; transition:.15s; }
-    .btn:hover { color:#fff; background:#790909; box-shadow:0 0 13px rgba(255,0,0,.3); }
+    .btn:hover:not(:disabled) { color:#fff; background:#790909; box-shadow:0 0 13px rgba(255,0,0,.3); }
     .btn.primary { color:#fff; background:#800909; border-color:#ff2929; flex:1; min-width:190px; }
-    .btn:disabled { opacity:.4; cursor:not-allowed; }
+    .btn:disabled { opacity:.45; cursor:not-allowed; }
     .footer { margin-top:22px; padding-top:13px; border-top:1px dashed var(--line); display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; font-size:10px; color:#744040; letter-spacing:1px; }
-    .dev-toggle { position:fixed; right:12px; bottom:12px; z-index:50; background:#130303; border:1px solid #792020; color:#bd6b6b; padding:9px 12px; font-size:10px; letter-spacing:1px; opacity:.85; }
-    .dev-panel { margin-top:24px; padding:18px; border:1px dashed #df3737; background:rgba(65,0,0,.2); display:none; }
-    .dev-panel.open { display:block; }
-    .dev-panel h2 { margin:0 0 7px; color:#ff5555; font-size:15px; letter-spacing:2px; }
-    .dev-note { font-size:11px; color:#b47777; line-height:1.6; margin:0 0 15px; }
-    .dev-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .dev-field label { display:block; font-size:10px; color:#bd6767; margin-bottom:6px; letter-spacing:1px; }
-    .dev-field input { width:100%; padding:10px; border:1px solid #793030; border-radius:0; background:#070101; color:#ffd0d0; outline:none; }
-    .dev-tools { display:flex; gap:9px; flex-wrap:wrap; margin-top:15px; }
-    .tiny { font-size:10px; color:#8d5555; margin-top:10px; line-height:1.5; }
-    .overlay { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.96); text-align:center; }
+    .overlay { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:rgba(0,0,0,.94); text-align:center; }
     .overlay.show { display:flex; }
     .overlay-box { max-width:650px; width:100%; border:1px solid #e00000; padding:30px 20px; background:#080101; box-shadow:0 0 35px rgba(255,0,0,.25); }
     .overlay h2 { color:#ff2727; font-size:clamp(24px,6vw,42px); letter-spacing:4px; margin:0 0 12px; }
-    .overlay p { color:#a85c5c; font-size:12px; line-height:1.7; }
+    .overlay p { color:#a85c5c; font-size:12px; line-height:1.7; white-space:pre-line; margin:0 0 20px; }
     .success { display:none; margin-top:22px; border:1px solid var(--green-dim); padding:22px; background:rgba(0,50,20,.17); }
     .success.show { display:block; }
     .success-title { color:var(--green); font-size:clamp(20px,5vw,32px); text-shadow:0 0 12px #00a849; letter-spacing:3px; }
     .success p { color:#86c99b; font-size:12px; line-height:1.7; }
     .video-links { display:grid; gap:10px; margin-top:16px; }
-    .video-link { color:#9cffb5; border:1px solid #258c4b; padding:13px; text-decoration:none; background:rgba(0,80,30,.18); font-size:12px; overflow-wrap:anywhere; }
+    .video-link { display:block; color:#9cffb5; border:1px solid #258c4b; padding:13px; text-decoration:none; background:rgba(0,80,30,.18); font-size:12px; overflow-wrap:anywhere; transition:.15s; }
     .video-link:hover { background:rgba(0,130,50,.28); box-shadow:0 0 12px rgba(0,255,90,.16); }
-    .unlocked { --red:#55ff8b; --red2:#1b8c48; --line:rgba(40,220,100,.4); }
+
+    .unlocked { --bg:#010503; --red:#55ff8b; --red2:#1b8c48; --line:rgba(40,220,100,.4); }
     .unlocked body { background:radial-gradient(ellipse at 50% 0%, #063014 0%, #031409 48%, #010503 100%); }
-    .unlocked .frame { border-color:#1b8c48; box-shadow:0 0 16px rgba(0,255,80,.18), inset 0 0 24px rgba(0,170,60,.08); }
-    .unlocked h1,.unlocked .sigil,.unlocked .section-title { color:#65ff9a; text-shadow:0 0 12px #008c37; }
+    .unlocked .topline, .unlocked .subtitle, .unlocked .hint, .unlocked .footer { color:#5ea675; }
+    .unlocked .frame { border-color:#1b8c48; background:rgba(0,10,4,.92); box-shadow:0 0 16px rgba(0,255,80,.18), inset 0 0 24px rgba(0,170,60,.08); }
+    .unlocked h1, .unlocked .sigil, .unlocked .section-title { color:#65ff9a; text-shadow:0 0 12px #008c37; }
     .unlocked .statusbar { background:#04180b; color:#82c99a; }
     .unlocked .dot { background:#55ff8b; box-shadow:0 0 8px #55ff8b; }
     .unlocked .warning { border-color:#35d76d; background:rgba(0,90,35,.12); color:#91cfa4; }
-    .unlocked .row-card { border-color:rgba(40,220,100,.38); }
-    .unlocked .row-name,.unlocked .symbol { color:#78ffa4; }
-    .unlocked .fragment-input { border-color:#237b41; color:#caffd8; }
+    .unlocked .row-card { border-color:rgba(40,220,100,.38); background:linear-gradient(100deg, rgba(0,65,25,.18), rgba(0,10,4,.65)); }
+    .unlocked .row-name, .unlocked .symbol { color:#78ffa4; text-shadow:0 0 7px #0b7a34; }
+    .unlocked .fragment-input { border-color:#237b41; color:#caffd8; box-shadow:inset 0 0 10px #00240d; }
+    .unlocked .btn { border-color:#258c4b; background:#042410; color:#86f0a8; }
+    .unlocked .btn:hover:not(:disabled) { color:#fff; background:#0d5928; box-shadow:0 0 12px rgba(0,255,90,.25); }
+    .unlocked .btn.primary { border-color:#55ff8b; background:#0d5928; color:#e6ffed; }
+
     .glitching { animation:glitch .13s steps(2,end) infinite; filter:contrast(1.7) saturate(1.8); }
     .glitching .frame { transform:translateX(3px); }
     .glitching h1 { text-shadow:4px 0 #fff, -5px 0 #f00, 0 0 15px red; }
-    .shutdown { animation:fadeout .7s forwards; }
+    .shutdown { opacity:0; filter:brightness(0); pointer-events:none; }
     @keyframes pulse { 50% { opacity:.25; } }
     @keyframes glitch { 0%{transform:translate(0)} 25%{transform:translate(2px,-1px)} 50%{transform:translate(-3px,1px)} 75%{transform:translate(1px,2px)} 100%{transform:translate(0)} }
-    @keyframes fadeout { to { opacity:0; filter:brightness(0); } }
-    @media (max-width:620px) { .rows,.dev-list { grid-template-columns:1fr; } .shell { margin-top:14px; } .masthead { padding-top:24px; } .topline { font-size:9px; } }
+    @media (max-width:620px) { .rows { grid-template-columns:1fr; } .shell { margin-top:14px; } .masthead { padding-top:24px; } .topline { font-size:9px; } }
   </style>
 </head>
 <body>
@@ -118,7 +113,7 @@
       </header>
       <div class="statusbar">
         <span><i class="dot"></i><span id="systemState">SYSTEM WAITING FOR INPUT</span></span>
-        <span id="modeLabel">VISITOR MODE</span>
+        <span>NODE 09 // ACTIVE</span>
       </div>
       <div class="content">
         <div class="warning" id="introText">В архиве обнаружены восемь независимых фрагментов. Введите их в правильные поля. Любая ошибка будет зарегистрирована.</div>
@@ -136,55 +131,34 @@
           <p>ВСЕ ФРАГМЕНТЫ ПРИНЯТЫ. АРХИВ РАЗБЛОКИРОВАН.<br>ПОСЛЕДНИЕ ФАЙЛЫ ДОСТУПНЫ НИЖЕ.</p>
           <div class="video-links" id="videoLinks"></div>
         </section>
-        <section class="dev-panel" id="devPanel">
-          <h2>DEVELOPER CONSOLE</h2>
-          <p class="dev-note">Задайте правильные значения для восьми фрагментов. «Сохранить локально» запоминает их только в этом браузере. Чтобы настройки увидели друзья, нажмите «Скачать config.json» и загрузите полученный файл в репозиторий GitHub рядом с index.html.</p>
-          <div class="dev-list" id="devFields"></div>
-          <div class="dev-tools">
-            <button class="btn" type="button" id="saveLocalBtn">SAVE LOCALLY</button>
-            <button class="btn primary" type="button" id="exportBtn">DOWNLOAD CONFIG.JSON</button>
-            <button class="btn" type="button" id="resetBtn">RESET LOCAL DATA</button>
-          </div>
-          <p class="tiny">Подсказка: пароли можно менять в любое время. Для теста переключитесь обратно в Visitor Mode. Настройки, сохранённые локально, не публикуются автоматически.</p>
-        </section>
-        <div class="footer"><span>ARCHIVE_09 // BUILD 0.9.4</span><span>CONNECTION: UNSTABLE</span><span id="clock">--:--:--</span></div>
+        <div class="footer"><span>ARCHIVE_09 // BUILD 0.9.5</span><span id="connStatus">CONNECTION: UNSTABLE</span><span id="clock">--:--:--</span></div>
       </div>
     </section>
   </main>
 
-  <button class="dev-toggle" id="modeToggle" type="button">[ SWITCH MODE ]</button>
-
   <div class="overlay" id="failOverlay" role="alertdialog" aria-modal="true" aria-labelledby="failTitle">
     <div class="overlay-box" id="overlayBox">
       <h2 id="failTitle">ACCESS DENIED</h2>
-      <p id="failText">INVALID FRAGMENT DETECTED.<br>SESSION TERMINATED.</p>
+      <p id="failText">INVALID FRAGMENT DETECTED.&#10;SESSION TERMINATED.</p>
       <button class="btn" type="button" id="rebootBtn">RECONNECT TO NODE</button>
     </div>
   </div>
 
   <script>
-    /*
-      IMPORTANT:
-      - Change this PIN before publishing. It only hides the developer controls from casual clicks.
-      - This is a static GitHub Pages puzzle, NOT secure authentication. Anyone can inspect browser code/config.
-      - Use fictional puzzle codes only. Do not use real passwords or sensitive information.
-    */
-    const DEV_PIN = "90896578";
     const CONFIG_URL = "./config.json";
-    const LOCAL_CONFIG_KEY = "archive09_local_config_v1";
 
     const DEFAULT_CONFIG = {
       title: "ARCHIVE_09",
       intro: "В архиве обнаружены восемь независимых фрагментов. Введите их в правильные поля. Любая ошибка будет зарегистрирована.",
       rows: [
-        { id: "01", symbol: "†", label: "FRAGMENT_01", password: "" },
-        { id: "02", symbol: "☠", label: "FRAGMENT_02", password: "" },
-        { id: "03", symbol: "⛧", label: "FRAGMENT_03", password: "" },
-        { id: "04", symbol: "✶", label: "FRAGMENT_04", password: "" },
-        { id: "05", symbol: "⌖", label: "FRAGMENT_05", password: "" },
-        { id: "06", symbol: "𖤐", label: "FRAGMENT_06", password: "" },
-        { id: "07", symbol: "‡", label: "FRAGMENT_07", password: "" },
-        { id: "08", symbol: "⟁", label: "FRAGMENT_08", password: "" }
+        { id: "01", symbol: "†", label: "FRAGMENT_01", password: "net" },
+        { id: "02", symbol: "☠", label: "FRAGMENT_02", password: "jk" },
+        { id: "03", symbol: "⛧", label: "FRAGMENT_03", password: "nachalo" },
+        { id: "04", symbol: "✶", label: "FRAGMENT_04", password: "end" },
+        { id: "05", symbol: "⌖", label: "FRAGMENT_05", password: "kriper2004" },
+        { id: "06", symbol: "𖤐", label: "FRAGMENT_06", password: "mamont" },
+        { id: "07", symbol: "‡", label: "FRAGMENT_07", password: "httpsssss" },
+        { id: "08", symbol: "⟁", label: "FRAGMENT_08", password: "3344" }
       ],
       links: [
         { label: "FINAL VIDEO // 01", url: "https://www.youtube.com/watch?v=rZ_-kpfFGvs" },
@@ -193,28 +167,35 @@
     };
 
     let config = structuredCloneSafe(DEFAULT_CONFIG);
-    let mode = "visitor";
-    let devUnlocked = false;
     let failTimer = null;
 
-    function structuredCloneSafe(value) { return JSON.parse(JSON.stringify(value)); }
-    function normalize(value) { return String(value ?? "").trim().toUpperCase().replace(/\s+/g, ""); }
+    function structuredCloneSafe(value) {
+      return JSON.parse(JSON.stringify(value));
+    }
+
+    function normalize(value) {
+      return String(value ?? "").trim().toUpperCase().replace(/\s+/g, "");
+    }
+
     function safeConfig(candidate) {
-      if (!candidate || !Array.isArray(candidate.rows) || candidate.rows.length !== 8) return structuredCloneSafe(DEFAULT_CONFIG);
+      if (!candidate || !Array.isArray(candidate.rows) || candidate.rows.length !== 8) {
+        return structuredCloneSafe(DEFAULT_CONFIG);
+      }
       const clean = structuredCloneSafe(DEFAULT_CONFIG);
       clean.title = String(candidate.title || clean.title).slice(0, 40);
       clean.intro = String(candidate.intro || clean.intro).slice(0, 250);
-      clean.rows = clean.rows.map((row, i) => ({
-        id: String(row.id || String(i + 1).padStart(2, "0")).slice(0, 8),
-        symbol: String(row.symbol || clean.rows[i].symbol).slice(0, 8),
-        label: String(row.label || `FRAGMENT_${String(i + 1).padStart(2, "0")}`).slice(0, 24),
-        password: String(row.password || "")
+      clean.rows = candidate.rows.map((row, i) => ({
+        id: String(row?.id || clean.rows[i].id).slice(0, 8),
+        symbol: String(row?.symbol || clean.rows[i].symbol).slice(0, 8),
+        label: String(row?.label || clean.rows[i].label).slice(0, 24),
+        password: String(row?.password || clean.rows[i].password)
       }));
       if (Array.isArray(candidate.links) && candidate.links.length) {
-        clean.links = candidate.links.slice(0, 5).map((link, i) => ({
-          label: String(link.label || `FINAL FILE ${i + 1}`).slice(0, 40),
-          url: String(link.url || "")
+        const validLinks = candidate.links.slice(0, 5).map((link, i) => ({
+          label: String(link?.label || `FINAL FILE ${i + 1}`).slice(0, 40),
+          url: String(link?.url || "")
         })).filter(link => /^https:\/\//i.test(link.url));
+        if (validLinks.length) clean.links = validLinks;
       }
       return clean;
     }
@@ -224,13 +205,7 @@
         const response = await fetch(CONFIG_URL + "?v=" + Date.now(), { cache: "no-store" });
         if (response.ok) config = safeConfig(await response.json());
       } catch (error) {
-        console.info("config.json unavailable; using built-in defaults.", error);
-      }
-      try {
-        const local = localStorage.getItem(LOCAL_CONFIG_KEY);
-        if (local) config = safeConfig(JSON.parse(local));
-      } catch (error) {
-        console.warn("Local configuration could not be loaded.", error);
+        console.info("config.json unavailable; using built-in defaults.");
       }
       renderAll();
     }
@@ -239,9 +214,7 @@
       document.getElementById("siteTitle").textContent = config.title;
       document.getElementById("introText").textContent = config.intro;
       renderVisitorRows();
-      renderDevFields();
       renderLinks();
-      updateMode();
     }
 
     function renderVisitorRows() {
@@ -272,27 +245,6 @@
       });
     }
 
-    function renderDevFields() {
-      const container = document.getElementById("devFields");
-      container.replaceChildren();
-      config.rows.forEach((row, i) => {
-        const wrapper = document.createElement("div");
-        wrapper.className = "dev-field";
-        const label = document.createElement("label");
-        label.htmlFor = "dev-password-" + i;
-        label.textContent = row.label + " // EXPECTED VALUE";
-        const input = document.createElement("input");
-        input.id = "dev-password-" + i;
-        input.type = "text";
-        input.value = row.password;
-        input.placeholder = "Set fragment password";
-        input.autocomplete = "off";
-        input.addEventListener("input", () => { config.rows[i].password = input.value; });
-        wrapper.append(label, input);
-        container.append(wrapper);
-      });
-    }
-
     function renderLinks() {
       const container = document.getElementById("videoLinks");
       container.replaceChildren();
@@ -307,80 +259,8 @@
       });
     }
 
-    function updateMode() {
-      document.getElementById("modeLabel").textContent = mode === "developer" ? "DEVELOPER MODE" : "VISITOR MODE";
-      document.getElementById("devPanel").classList.toggle("open", mode === "developer");
-      document.getElementById("systemState").textContent = mode === "developer" ? "CONFIGURATION CONSOLE ACTIVE" : "SYSTEM WAITING FOR INPUT";
-      document.getElementById("modeToggle").textContent = mode === "developer" ? "[ SWITCH TO VISITOR ]" : "[ DEVELOPER MODE ]";
-    }
-
-    document.getElementById("modeToggle").addEventListener("click", () => {
-      if (mode === "developer") {
-        mode = "visitor";
-        renderVisitorRows();
-        updateMode();
-        return;
-      }
-      const entered = window.prompt("DEVELOPER PIN:");
-      if (entered === null) return;
-      if (entered !== DEV_PIN) {
-        document.getElementById("systemState").textContent = "UNAUTHORIZED CONSOLE REQUEST";
-        document.body.classList.add("glitching");
-        setTimeout(() => document.body.classList.remove("glitching"), 650);
-        return;
-      }
-      mode = "developer";
-      renderDevFields();
-      updateMode();
-    });
-
-    document.getElementById("saveLocalBtn").addEventListener("click", () => {
-      try {
-        config = safeConfig(config);
-        localStorage.setItem(LOCAL_CONFIG_KEY, JSON.stringify(config));
-        renderAll();
-        mode = "developer";
-        updateMode();
-        document.getElementById("systemState").textContent = "LOCAL CONFIGURATION SAVED";
-      } catch (error) {
-        alert("Не удалось сохранить данные в этом браузере: " + error.message);
-      }
-    });
-
-    document.getElementById("exportBtn").addEventListener("click", () => {
-      try {
-        const data = JSON.stringify(safeConfig(config), null, 2);
-        const blob = new Blob([data], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "config.json";
-        document.body.append(a);
-        a.click();
-        a.remove();
-        URL.revokeObjectURL(url);
-        document.getElementById("systemState").textContent = "CONFIG EXPORT GENERATED";
-      } catch (error) {
-        alert("Не удалось экспортировать настройки: " + error.message);
-      }
-    });
-
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      if (!confirm("Удалить локально сохранённые настройки и загрузить конфигурацию сайта заново?")) return;
-      localStorage.removeItem(LOCAL_CONFIG_KEY);
-      config = structuredCloneSafe(DEFAULT_CONFIG);
-      renderAll();
-      mode = "developer";
-      updateMode();
-      document.getElementById("systemState").textContent = "LOCAL DATA RESET";
-    });
-
     document.getElementById("accessForm").addEventListener("submit", event => {
       event.preventDefault();
-      if (mode === "developer") {
-        document.getElementById("systemState").textContent = "SWITCH TO VISITOR MODE TO TEST";
-        return;
-      }
       const inputs = [...document.querySelectorAll("#visitorRows input")];
       const hasUnsetPasswords = config.rows.some(row => !normalize(row.password));
       if (hasUnsetPasswords) {
@@ -402,16 +282,19 @@
       document.getElementById("rebootBtn").style.display = "none";
       failTimer = setTimeout(() => {
         document.body.classList.remove("glitching");
-        document.getElementById("overlayBox").classList.add("shutdown");
+        document.getElementById("site").classList.add("shutdown");
         document.getElementById("failTitle").textContent = "SESSION TERMINATED";
-        document.getElementById("failText").textContent = "NODE CONNECTION LOST. THIS TERMINAL CANNOT CLOSE ITS OWN BROWSER TAB. RECONNECT WHEN READY.";
-        document.getElementById("rebootBtn").style.display = "inline-block";
-      }, 2100);
+        document.getElementById("failText").textContent = "NODE CONNECTION LOST.\nRECONNECT WHEN READY.";
+        const rebootBtn = document.getElementById("rebootBtn");
+        rebootBtn.style.display = "inline-block";
+        rebootBtn.focus();
+      }, 1800);
     }
 
     document.getElementById("rebootBtn").addEventListener("click", () => {
+      clearTimeout(failTimer);
       document.getElementById("failOverlay").classList.remove("show");
-      document.getElementById("overlayBox").classList.remove("shutdown");
+      document.getElementById("site").classList.remove("shutdown");
       document.body.classList.remove("glitching");
       document.getElementById("systemState").textContent = "SYSTEM WAITING FOR INPUT";
     });
@@ -419,6 +302,7 @@
     function unlock() {
       document.documentElement.classList.add("unlocked");
       document.getElementById("systemState").textContent = "ARCHIVE UNLOCKED // CONNECTION RESTORED";
+      document.getElementById("connStatus").textContent = "CONNECTION: STABLE";
       document.getElementById("successPanel").classList.add("show");
       document.getElementById("verifyBtn").disabled = true;
       document.getElementById("verifyBtn").textContent = "ACCESS GRANTED";
@@ -427,11 +311,14 @@
     }
 
     document.getElementById("clearBtn").addEventListener("click", () => {
-      document.querySelectorAll("#visitorRows input").forEach(input => input.value = "");
+      document.querySelectorAll("#visitorRows input").forEach(input => {
+        input.value = "";
+        input.disabled = false;
+      });
       document.getElementById("successPanel").classList.remove("show");
       document.getElementById("verifyBtn").disabled = false;
       document.getElementById("verifyBtn").textContent = "VERIFY ACCESS";
-      document.getElementById("visitorRows").querySelectorAll("input").forEach(input => input.disabled = false);
+      document.getElementById("connStatus").textContent = "CONNECTION: UNSTABLE";
       document.documentElement.classList.remove("unlocked");
       document.getElementById("systemState").textContent = "INPUT CLEARED";
     });
